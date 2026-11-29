@@ -36,8 +36,9 @@ return {
       -- See `:help telescope` and `:help telescope.setup()`
       local telescope = require("telescope")
       telescope.setup({
-        -- TODO: is this helping?
-        path_display = { "smart" },
+        defaults = {
+          path_display = { "smart" },
+        },
         pickers = {
           find_files = {
             -- `hidden = true` will still show the inside of `.git/` as it's not `.gitignore`d.
@@ -91,19 +92,14 @@ return {
         }))
       end, { desc = "Fuzzily search in current buffer" })
 
-      -- It's also possible to pass additional configuration options.
-      --  See `:help telescope.builtin.live_grep()` for information about particular keys
-      -- keymap.set('n', '<leader>s/', function()
-      --   builtin.live_grep {
-      --     grep_open_files = true,
-      --     prompt_title = 'Live Grep in Open Files',
-      --   }
-      -- end, { desc = '[S]earch [/] in Open Files' })
-
-      -- Shortcut for searching your Neovim configuration files
-      keymap.set("n", "<leader>fn", function()
-        builtin.find_files({ cwd = vim.fn.stdpath("config") })
-      end, { desc = "[f]ind [n]eovim files" })
+      vim.keymap.set("n", "<leader>nt", function()
+        require("telescope.builtin").grep_string({
+          prompt_title = "Tasks",
+          search = [[^\s*([-+*]|\d+[.)])\s+\[.\]\s]],
+          use_regex = true,
+          additional_args = { "--glob", "*.md" },
+        })
+      end, { desc = "Find tasks in cwd" })
     end,
   },
 }
