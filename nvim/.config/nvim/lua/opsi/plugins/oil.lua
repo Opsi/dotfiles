@@ -21,8 +21,6 @@ return {
         -- keep window navigation from core/keymaps.lua
         ["<C-h>"] = false,
         ["<C-l>"] = false,
-        ["<C-s>"] = false,
-        ["<C-v>"] = { "actions.select", opts = { vertical = true }, desc = "Open in vertical split" },
         ["<C-x>"] = { "actions.select", opts = { horizontal = true }, desc = "Open in horizontal split" },
         ["R"] = "actions.refresh",
         ["gd"] = {
