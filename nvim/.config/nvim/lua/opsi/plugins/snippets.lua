@@ -60,10 +60,7 @@ return {
       ),
     })
 
-    ls.add_snippets("", {
-      -- your rust snippets
-    })
-
-    -- etc.
+    -- secondbrain specific snippets
+    require("opsi.secondbrain").setup_snippets()
   end,
 }
