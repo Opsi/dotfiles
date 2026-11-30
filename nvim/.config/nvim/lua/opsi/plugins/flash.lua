@@ -11,7 +11,7 @@ return {
         function()
           require("flash").jump()
         end,
-        desc = "Fla[s]h",
+        desc = "Flash",
       },
       {
         "Ä",
@@ -19,7 +19,7 @@ return {
         function()
           require("flash").treesitter()
         end,
-        desc = "Flash Tree[S]itter",
+        desc = "Flash TreeSitter",
       },
     },
   },

@@ -8,11 +8,15 @@ return {
     config = function()
       require("everforest").setup({
         background = "hard",
-        transparent_background_level = 0,
+        transparent_background_level = 2,
         italics = true,
         show_eob = true,
       })
       vim.cmd.colorscheme("everforest")
+      -- since kitty terminal uses the same background color we change neovims bg-color
+      -- a tiny bit. This prevents neovim from having a transparent background.
+      -- I do not want a transparent background in neovim because it distracts.
+      vim.api.nvim_set_hl(0, "Normal", { bg = "#2b3339" })
     end,
   },
 }

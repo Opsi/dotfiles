@@ -49,7 +49,8 @@ return {
         --TODO: is this right?
         { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
         { "<leader>d", group = "Debug", mode = { "n", "v" } },
-        { "<leader>w", group = "Sessions", mode = { "n", "v" } },
+        { "<leader>h", group = "Git", mode = { "n", "v" } },
+        { "<leader>t", group = "Test", mode = { "n", "v" } },
       },
     },
   },

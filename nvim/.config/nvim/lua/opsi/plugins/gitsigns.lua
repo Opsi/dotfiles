@@ -59,9 +59,6 @@ return {
         map("n", "<leader>hD", function()
           gs.diffthis("@")
         end, { desc = "git [D]iff against last commit" })
-        -- Toggles
-        map("n", "<leader>tb", gs.toggle_current_line_blame, { desc = "[T]oggle git show [b]lame line" })
-        map("n", "<leader>tD", gs.preview_hunk_inline, { desc = "[T]oggle git show [D]eleted" })
       end,
     },
   },

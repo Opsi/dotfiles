@@ -21,16 +21,12 @@ require("lazy").setup({
   spec = {
     { import = "opsi.plugins" },
     { import = "opsi.plugins.lsp" },
-
-    -- TODO: This is still from kickstart and should probably be moved into its own file
   },
 
-  -- TODO: find out what this does
   checker = {
     enabled = true,
     notify = false,
   },
-  -- TODO: find out what this does
   change_detection = {
     notify = true,
   },

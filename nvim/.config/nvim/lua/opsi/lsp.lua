@@ -31,12 +31,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     opts.desc = "[r]e[n]ame"
     keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 
-    opts.desc = "[t]oggle Inlay [h]ints"
-    keymap.set("n", "<leader>th", function()
+    opts.desc = "Inlay [h]ints"
+    keymap.set("n", "<leader>ch", function()
       vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf }))
     end, opts)
 
-    opts.desc = "[c]ode [o]rganize Imports"
+    opts.desc = "[o]rganize Imports"
     keymap.set("n", "<leader>co", function()
       -- TODO: is this still used?
       vim.lsp.buf.code_action({

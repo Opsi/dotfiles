@@ -1,19 +1,18 @@
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
--- TODO: find out what this modeline is
--- The line beneath this is called `modeline`. See `:help modeline`
--- vim: ts=2 sts=2 sw=2 et
-
 local opt = vim.opt
 
+-- show line number of cursor line and relative numbers for all others
 opt.relativenumber = true
 opt.number = true
 
 -- tabs & indentation
-opt.tabstop = 2 -- 2 spaces for tabs (prettier default)
+opt.tabstop = 2 -- visualizes tabs as 1-2 columns (depending on position)
 opt.shiftwidth = 2 -- 2 spaces for indent width
 opt.expandtab = true -- expand tab to spaces
+opt.softtabstop = 2 -- tab and backspace edit two spaces of indentation
+opt.smartindent = true -- adds basic C-style automatic indentation, such as increasing indentation after "{"
 
 -- Enable break indent
 opt.breakindent = true
@@ -47,8 +46,7 @@ opt.updatetime = 250
 -- Minimal number of screen lines to keep above and below the cursor.
 opt.scrolloff = 10
 
--- TODO: check if this does something with lualine
--- Don't show the mode, since it's already in the status line
+-- Hide Neovim's built-in mode message
 opt.showmode = false
 
 -- Save undo history

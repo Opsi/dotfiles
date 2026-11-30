@@ -64,8 +64,6 @@ return {
       --- @type vim.keymap.set.Opts
       local opts = {}
 
-      -- TODO: add what you need from this list
-
       opts.desc = "Toggle [b]reakpoint"
       keymap.set("n", "<leader>b", dap.toggle_breakpoint, opts)
 
