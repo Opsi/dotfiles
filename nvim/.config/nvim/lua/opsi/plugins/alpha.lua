@@ -139,7 +139,6 @@ return {
       tree_header("space"),
       button("SPC ff", MID, "ff", "scan", "<cmd>Telescope find_files<CR>"),
       button("SPC fg", MID, "fg", "grep", "<cmd>Telescope live_grep<CR>"),
-      button("SPC wr", LAST, "wr", "restore", "<cmd>lua require('opsi.sessions').restore()<CR>"),
     }
     local files = recent_files(MAX_SPECIMENS)
     if #files > 0 then

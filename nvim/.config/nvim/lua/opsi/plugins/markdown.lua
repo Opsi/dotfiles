@@ -1,10 +1,16 @@
 return {
   {
     "MeanderingProgrammer/render-markdown.nvim",
-    ft = { "markdown", "codecompanion" },
+    ft = "markdown",
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons",
+    },
+    ---@module "render-markdown"
+    ---@type render.md.UserConfig
     opts = {
       bullet = {
-        -- rainbow bullets: cycles through heading colors per nesting level
+        -- Cycle through heading colors per nesting level.
         highlight = {
           "RenderMarkdownH1",
           "RenderMarkdownH2",
@@ -14,8 +20,11 @@ return {
           "RenderMarkdownH6",
         },
       },
-      -- checkboxes are rendered by checkmate
+      -- Checkmate handles checkbox rendering.
       checkbox = { enabled = false },
+      completions = {
+        lsp = { enabled = true },
+      },
     },
   },
   {
