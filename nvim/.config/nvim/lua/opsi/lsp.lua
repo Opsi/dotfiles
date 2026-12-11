@@ -26,10 +26,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "gt", "<cmd>Telescope lsp_type_definitions<CR>", opts)
 
     opts.desc = "[c]ode [a]ctions"
-    keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
+    keymap.set({ "n", "x" }, "<leader>ca", function()
+      require("tiny-code-action").code_action()
+    end, opts)
 
-    opts.desc = "[r]e[n]ame"
-    keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+    opts.desc = "Re[n]ame"
+    keymap.set("n", "<leader>cn", vim.lsp.buf.rename, opts)
 
     opts.desc = "Inlay [h]ints"
     keymap.set("n", "<leader>ch", function()
@@ -53,8 +55,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     opts.desc = "Open Workspace Symbols"
     keymap.set("n", "gW", require("telescope.builtin").lsp_dynamic_workspace_symbols, opts)
 
-    opts.desc = "[r]e[s]tart LSP"
-    keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts)
+    opts.desc = "[r]estart LSP"
+    keymap.set("n", "<leader>cr", ":LspRestart<CR>", opts)
   end,
 })
 
