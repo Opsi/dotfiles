@@ -68,6 +68,8 @@ opt.whichwrap = "<,>,[,],b,s"
 --   and `:help lua-options-guide`
 opt.list = true
 opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+-- filler for deleted lines in diff mode (default "-")
+opt.fillchars:append({ diff = "╱" })
 
 -- Preview substitutions live, as you type!
 opt.inccommand = "split"

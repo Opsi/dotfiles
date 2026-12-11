@@ -55,10 +55,6 @@ return {
         map("n", "<leader>hR", gs.reset_buffer, { desc = "git [R]eset buffer" })
         map("n", "<leader>hp", gs.preview_hunk, { desc = "git [p]review hunk" })
         map("n", "<leader>hb", gs.blame_line, { desc = "git [b]lame line" })
-        map("n", "<leader>hd", gs.diffthis, { desc = "git [d]iff against index" })
-        map("n", "<leader>hD", function()
-          gs.diffthis("@")
-        end, { desc = "git [D]iff against last commit" })
       end,
     },
   },
