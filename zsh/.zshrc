@@ -10,16 +10,14 @@ fi
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Add in zsh plugins
-zinit light zsh-users/zsh-syntax-highlighting
+# adds extra completion definitions (like node, golang, httpie, wg-quick)
 zinit light zsh-users/zsh-completions
+# add auto suggestions
 zinit light zsh-users/zsh-autosuggestions
-zinit light Aloxaf/fzf-tab
 
-# Add in snippets
-zinit snippet OMZL::git.zsh
-zinit snippet OMZP::git
+# press ESC twice to add sudo to the start of the current command (empty line -> uses last command)
 zinit snippet OMZP::sudo
+# suggests a package to install if you type a command that is not installed
 zinit snippet OMZP::command-not-found
 
 # Load completions (full security check only if dump older than 24h)
@@ -32,6 +30,8 @@ autoload -Uz compinit
     compinit -C
   fi
 }
+# replaces standard tab completion with fzf-tab completion
+zinit light Aloxaf/fzf-tab
 
 zinit cdreplay -q
 
@@ -43,37 +43,42 @@ bindkey "^[[1;5D" backward-word # Ctrl + Left Arrow
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
-# magic space to expand history like "!!" or "!$"
-bindkey ' ' magic-space
 
-# suffix aliases to open files by extension
-alias -s json='$EDITOR'
-alias -s yaml='bat -l yaml'
-alias -s md=bat
-alias -s txt=bat
-alias -s log='$EDITOR'
-alias -s py='$EDITOR'
-alias -s js='$EDITOR'
-alias -s ts='$EDITOR'
-alias -s tsx='$EDITOR'
-alias -s go='$EDITOR'
-alias -s rs='$EDITOR'
-alias -s html=xdg-open
-alias -s pdf=xdg-open
-alias -s mp4=xdg-open
-alias -s png=xdg-open
+alias \
+c="clear" \
+v="nvim" \
+j="just" \
+cat="bat" \
+l="lsd -lh --group-directories-first" \
+ls="lsd -h --group-directories-first" \
+la="lsd -lah --group-directories-first" \
+grep="grep --color=auto" \
+mv="mv -i" \
+rm="rm -Iv" \
+p="ps aux | grep" \
+gc='git checkout' \
+gn='git checkout -b' \
+gds='git diff --staged --stat' \
+gf='git fetch' \
+gp='git push' \
+gs='git status --short' \
+gsb='git status --short --branch' \
+gu='git pull' \
+gsu='git submodule update' \
+lg="lazygit" \
+ld="lazydocker" \
+doco="docker compose" \
+up='sudo dnf update -y && flatpak update -y' \
+open='xdg-open'
 
 # History
-HISTSIZE=5000
+HISTSIZE=50000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
 setopt sharehistory
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
 setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
 
 # Completion styling
@@ -82,11 +87,6 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
-
-# Aliases
-ALIAS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/shell/alias"
-[ -f "$ALIAS_FILE" ] && source "$ALIAS_FILE"
-unset ALIAS_FILE
 
 # Shell integrations
 if command -v fzf >/dev/null 2>&1; then
@@ -120,3 +120,6 @@ if [ -d "$FNM_PATH" ]; then
     eval "$(fnm env)"
   fi
 fi
+
+# colors command line (is supposed to load last)
+zinit light zsh-users/zsh-syntax-highlighting
