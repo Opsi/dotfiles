@@ -33,6 +33,34 @@ return {
     opts = {
       files = { "*.md" },
       linter = { enabled = false },
+      keys = {
+        ["<leader>mn"] = { rhs = "<cmd>Checkmate create<CR>", desc = "new todo item", modes = { "n", "v" } },
+        ["<leader>ma"] = { rhs = "<cmd>Checkmate archive<CR>", desc = "Archive checked todos", modes = { "n" } },
+        ["<leader>mf"] = {
+          rhs = function()
+            require("checkmate").select_todo({ filter = { states = { "unchecked" } } })
+          end,
+          desc = "Find open todos in file",
+          modes = { "n" },
+        },
+        ["<leader>mF"] = {
+          rhs = function()
+            require("telescope.builtin").grep_string({
+              prompt_title = "Open todos (cwd)",
+              search = [=[^\s*[-*+] \[ \]]=],
+              use_regex = true,
+              additional_args = { "--glob", "*.md" },
+            })
+          end,
+          desc = "Find open todos in cwd",
+          modes = { "n" },
+        },
+        ["<leader>mR"] = {
+          rhs = "<cmd>Checkmate remove_all_metadata<CR>",
+          desc = "Remove all todo tags",
+          modes = { "n", "v" },
+        },
+      },
       list_continuation = {
         keys = {
           ["<CR>"] = function()
@@ -72,7 +100,7 @@ return {
           get_value = function()
             return "50"
           end,
-          key = "<leader>Tp",
+          key = "<leader>mp",
           sort_order = 10,
           jump_to_on_insert = "value",
           select_on_insert = true,
@@ -82,7 +110,7 @@ return {
           get_value = function()
             return os.date("%Y-%m-%dT%H:%M")
           end,
-          key = "<leader>Ts",
+          key = "<leader>ms",
           sort_order = 20,
         },
         done = {
@@ -90,7 +118,7 @@ return {
           get_value = function()
             return os.date("%Y-%m-%dT%H:%M")
           end,
-          key = "<leader>Td",
+          key = "<leader>md",
           on_add = function(todo)
             require("checkmate").set_todo_state(todo, "checked")
           end,
@@ -121,13 +149,18 @@ return {
           get_value = function()
             return os.date("%Y-%m-%d")
           end,
-          key = "<leader>Tu",
+          key = { "<leader>mu", "Toggle @due" },
           sort_order = 40,
           jump_to_on_insert = "value",
           select_on_insert = true,
         },
       },
     },
+    config = function(_, opts)
+      -- Drop default tags (@priority, @started, @done): only tags defined here exist.
+      require("checkmate.config.defaults").metadata = {}
+      require("checkmate").setup(opts)
+    end,
     init = function()
       vim.api.nvim_create_autocmd("FileType", {
         group = vim.api.nvim_create_augroup("opsi-markdown", {}),

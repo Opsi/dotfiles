@@ -52,6 +52,7 @@ return {
         { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
         { "<leader>d", group = "Debug", mode = { "n", "v" } },
         { "<leader>t", group = "Test", mode = { "n", "v" } },
+        { "<leader>m", group = "[m]arkdown" },
         { "<leader>y", group = "[y]ank", mode = { "n", "x" } },
       },
     },
