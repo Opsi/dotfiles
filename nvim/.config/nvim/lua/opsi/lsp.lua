@@ -10,8 +10,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.wo[0][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
     end
 
-    opts.desc = "[g]oto [R]eferences"
-    keymap.set("n", "gR", "<cmd>Telescope lsp_references<CR>", opts)
+    opts.desc = "[g]oto [r]eferences"
+    keymap.set("n", "gr", "<cmd>Telescope lsp_references<CR>", opts)
 
     opts.desc = "[g]oto [D]eclaration"
     keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
@@ -59,6 +59,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "<leader>cr", ":LspRestart<CR>", opts)
   end,
 })
+
+-- remove nvim 0.11+ default LSP maps (gra, gri, grn, grr, grt) so `gr` is free
+for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt" }) do
+  pcall(vim.keymap.del, { "n", "x" }, lhs)
+end
+vim.keymap.set("n", "<leader>cl", "<cmd>checkhealth vim.lsp<CR>", { desc = "[l]sp info" })
 
 -- Diagnostic Config
 -- See :help vim.diagnostic.Opts

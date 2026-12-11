@@ -27,6 +27,9 @@ keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window"
 -- make the umlauts useful
 keymap.set("n", "ö", ":")
 
+-- Select all
+keymap.set("n", "<C-a>", "gg<S-v>G")
+
 -- disable "jumpy" default behaviour when pressing Shift-Down/Up
 -- now we just jump 5 lines
 vim.keymap.set({ "n", "v", "i" }, "<S-Down>", "5j")

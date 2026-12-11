@@ -88,6 +88,15 @@ opt.foldcolumn = "1"
 opt.foldlevel = 99
 opt.foldlevelstart = 99
 
+-- don't continue comments on o/O (ftplugins reset formatoptions, so use FileType)
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Don't continue comments on o/O",
+  group = vim.api.nvim_create_augroup("no-comment-continuation", { clear = true }),
+  callback = function()
+    vim.opt_local.formatoptions:remove("o")
+  end,
+})
+
 -- Highlight when yanking (copying) text
 --  See `:help vim.hl.on_yank()`
 vim.api.nvim_create_autocmd("TextYankPost", {
