@@ -127,6 +127,20 @@ return {
           end,
           sort_order = 30,
         },
+        cancel = {
+          style = { link = "Comment" },
+          get_value = function()
+            return os.date("%Y-%m-%dT%H:%M")
+          end,
+          key = "<leader>mc",
+          on_add = function(todo)
+            require("checkmate").set_todo_state(todo, "checked")
+          end,
+          on_remove = function(todo)
+            require("checkmate").set_todo_state(todo, "unchecked")
+          end,
+          sort_order = 35,
+        },
         due = {
           style = function(context)
             local year, month, day = context.value:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
