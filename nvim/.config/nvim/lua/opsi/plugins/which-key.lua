@@ -45,11 +45,12 @@ return {
 
       -- Document existing key chains
       spec = {
+        { "<leader>c", group = "Code", mode = { "n", "x" } },
         { "<leader>f", group = "[f]ind" },
-        --TODO: is this right?
+        { "<leader>r", group = "Review", mode = { "n", "v" } },
+        { "<leader>g", group = "Git" },
         { "<leader>h", group = "Git [H]unk", mode = { "n", "v" } },
         { "<leader>d", group = "Debug", mode = { "n", "v" } },
-        { "<leader>h", group = "Git", mode = { "n", "v" } },
         { "<leader>t", group = "Test", mode = { "n", "v" } },
       },
     },
