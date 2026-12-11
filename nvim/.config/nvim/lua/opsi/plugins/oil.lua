@@ -12,8 +12,8 @@ return {
         signcolumn = "yes:2",
       },
       lsp_file_methods = {
-        -- save LSP-refactored buffers unless they had unsaved changes before
-        autosave_changes = "unmodified",
+        -- save all LSP-refactored buffers
+        autosave_changes = true,
       },
       keymaps = {
         -- keep window navigation from core/keymaps.lua
@@ -21,6 +21,7 @@ return {
         ["<C-l>"] = false,
         ["R"] = "actions.refresh",
       },
+      skip_confirm_for_simple_edits = true,
     },
     dependencies = { "nvim-tree/nvim-web-devicons" },
     -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
